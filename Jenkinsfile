@@ -2,31 +2,26 @@ pipeline {
     agent any
 
     stages {
-	
-        stage('CLONE GITHUB CODE') {
+        stage('clone GITHUB CODE') {
             steps {
-                echo 'In this stage code will be clone'
-				git branch: 'main', url: 'https://github.com/devopstraininghub/mindcircuit15d.git'
+                echo 'in this stage code will be clone'
+				git branch: 'main', url: 'https://github.com/vardhanhub/mindcircuit15d.git'
 				
-				}
+            }
         }
-		
-        stage('BUILDING THE CODE') {
+        stage('Building the code') {
             steps {
-                echo 'In this stage code will be build and mvn artifact will be generated'
-				sh 'mvn clean install '
+                echo 'In this stage code will be building'
+				sh 'mvn clean install'
 				
             }
-        }		
-		
-        stage('DEPLOY') {
+        }
+		stage('Deploying stage') {
             steps {
-                echo 'In this stage .war artiface will be deployed on to tomcat '
-				deploy adapters: [tomcat9(credentialsId: 'tomcat', path: '', url: 'http://54.91.227.106:8081/')], contextPath: 'devops-app', war: '**/*.war'
+                echo 'In this stage .war artifact will be deploying'
+				deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://54.198.92.175:8081/')], contextPath: 'vardhan-mc', war: '**/*.war'
 				
             }
-        }		
-		
-		
+        }
     }
 }
